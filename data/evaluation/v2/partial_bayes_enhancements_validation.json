@@ -1,0 +1,646 @@
+{
+  "report_type": "v2_partial_input_model_comparison",
+  "data_used": [
+    "train.csv",
+    "validation.csv",
+    "approved raw dataset source columns"
+  ],
+  "test_partition_opened": false,
+  "seed": 20261013,
+  "repeats_per_validation_row_and_cap": 10,
+  "caps_max_known_positive_symptoms": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "validation_rows": 6759,
+  "positive_symptom_validation_rows": 4518,
+  "positive_symptom_validation_class_support": {
+    "acute bronchiolitis": 191,
+    "acute pancreatitis": 193,
+    "alcohol withdrawal": 74,
+    "angina": 126,
+    "anxiety": 145,
+    "common cold": 144,
+    "concussion": 180,
+    "croup": 144,
+    "diverticulitis": 194,
+    "eczema": 159,
+    "esophagitis": 194,
+    "gastrointestinal hemorrhage": 193,
+    "heart attack": 140,
+    "heart failure": 123,
+    "hemorrhoids": 123,
+    "hiatal hernia": 145,
+    "hypoglycemia": 170,
+    "idiopathic painful menstruation": 110,
+    "iron deficiency anemia": 103,
+    "labyrinthitis": 82,
+    "obstructive sleep apnea (osa)": 155,
+    "pneumonia": 193,
+    "pulmonary embolism": 121,
+    "pyogenic skin infection": 114,
+    "rheumatoid arthritis": 77,
+    "seasonal allergies (hay fever)": 136,
+    "sepsis": 144,
+    "sickle cell crisis": 129,
+    "spontaneous abortion": 182,
+    "strep throat": 193,
+    "vaginitis": 141
+  },
+  "diseases_without_positive_symptom_rows_in_validation": [
+    "bell palsy",
+    "benign prostatic hyperplasia (bph)",
+    "carpal tunnel syndrome",
+    "gout",
+    "osteoarthritis"
+  ],
+  "all_unknown_validation": {
+    "rows": 2241,
+    "fraction_of_validation": 0.33155792276964047,
+    "prior_top1_disease": "hypoglycemia",
+    "top1_accuracy_on_all_unknown_rows": 0.012048192771084338,
+    "note": "These rows are separate from positive-symptom scenarios; they contain no observed evidence."
+  },
+  "raw_source_map_audit": {
+    "raw_train_rows_matched": 22361,
+    "raw_common_cold_rows": 580,
+    "training_common_cold_rows": 580,
+    "rates": {
+      "chills": {
+        "raw_common_cold_train_rows": 0.653448275862069,
+        "raw_other_35_diseases_train_rows": 0.06771957210412745,
+        "training_common_cold": 0.653448275862069
+      },
+      "wheezing": {
+        "raw_common_cold_train_rows": 0.4827586206896552,
+        "raw_other_35_diseases_train_rows": 0.0508241127588265,
+        "training_common_cold": 0.4827586206896552
+      },
+      "headache": {
+        "raw_common_cold_train_rows": 0.55,
+        "raw_other_35_diseases_train_rows": 0.07956475827556127,
+        "training_common_cold": 0.55
+      },
+      "nasal_congestion": {
+        "raw_common_cold_train_rows": 0.49137931034482757,
+        "raw_other_35_diseases_train_rows": 0.08420182728065745,
+        "training_common_cold": 0.49137931034482757
+      },
+      "sore_throat": {
+        "raw_common_cold_train_rows": 0.453448275862069,
+        "raw_other_35_diseases_train_rows": 0.0838345346861944,
+        "training_common_cold": 0.453448275862069
+      },
+      "fever": {
+        "raw_common_cold_train_rows": 0.4879310344827586,
+        "raw_other_35_diseases_train_rows": 0.09586336715485974,
+        "training_common_cold": 0.4879310344827586
+      },
+      "cough": {
+        "raw_common_cold_train_rows": 0.5,
+        "raw_other_35_diseases_train_rows": 0.1633074698131399,
+        "training_common_cold": 0.5
+      },
+      "vomiting": {
+        "raw_common_cold_train_rows": 0.4982758620689655,
+        "raw_other_35_diseases_train_rows": 0.21468252146366099,
+        "training_common_cold": 0.4982758620689655
+      }
+    },
+    "interpretation": "The unusual associations are present in the raw source and replicate in train; this verifies provenance, not clinical correctness."
+  },
+  "bernoulli_alpha_grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "bernoulli_results_by_alpha_then_cap": {
+    "0.1": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.24949092518813634,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.22170852138468017,
+        "macro_recall_all_36_classes": 0.1909156711923635,
+        "macro_f1_top1": 0.18972658691099584
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8801239486498451,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6895528995130589,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6719124322326472,
+        "macro_recall_all_36_classes": 0.5785912610892239,
+        "macro_f1_top1": 0.6691269515778656
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7593625498007968,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7424600543542569,
+        "macro_recall_all_36_classes": 0.6393406023606101,
+        "macro_f1_top1": 0.7431984749874767
+      }
+    },
+    "0.25": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.24949092518813634,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.22170852138468017,
+        "macro_recall_all_36_classes": 0.1909156711923635,
+        "macro_f1_top1": 0.18972658691099584
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8801239486498451,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6895528995130589,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6719124322326472,
+        "macro_recall_all_36_classes": 0.5785912610892239,
+        "macro_f1_top1": 0.6691269515778656
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7593625498007968,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7424600543542569,
+        "macro_recall_all_36_classes": 0.6393406023606101,
+        "macro_f1_top1": 0.7431984749874767
+      }
+    },
+    "0.5": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.24949092518813634,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.22170852138468017,
+        "macro_recall_all_36_classes": 0.1909156711923635,
+        "macro_f1_top1": 0.18972658691099584
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8801239486498451,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6895528995130589,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6719124322326472,
+        "macro_recall_all_36_classes": 0.5785912610892239,
+        "macro_f1_top1": 0.6691269515778656
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7593625498007968,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7424600543542569,
+        "macro_recall_all_36_classes": 0.6393406023606101,
+        "macro_f1_top1": 0.7431984749874767
+      }
+    },
+    "1.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.24949092518813634,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.22170852138468017,
+        "macro_recall_all_36_classes": 0.1909156711923635,
+        "macro_f1_top1": 0.18972658691099584
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8801239486498451,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6895528995130589,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6719124322326472,
+        "macro_recall_all_36_classes": 0.5785912610892239,
+        "macro_f1_top1": 0.6691269515778656
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7593625498007968,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7424600543542569,
+        "macro_recall_all_36_classes": 0.6393406023606101,
+        "macro_f1_top1": 0.7431984749874767
+      }
+    },
+    "2.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.25796812749003983,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.2325460992001867,
+        "macro_recall_all_36_classes": 0.2002480298668274,
+        "macro_f1_top1": 0.20245697198021523
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8801239486498451,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6895528995130589,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6719124322326472,
+        "macro_recall_all_36_classes": 0.5785912610892239,
+        "macro_f1_top1": 0.6691269515778656
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7591190792386011,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7422079511730211,
+        "macro_recall_all_36_classes": 0.6391235135101015,
+        "macro_f1_top1": 0.7428684986700025
+      }
+    },
+    "5.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.25796812749003983,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.2325460992001867,
+        "macro_recall_all_36_classes": 0.2002480298668274,
+        "macro_f1_top1": 0.20245697198021523
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5292164674634794,
+        "top3_accuracy": 0.8795042054006198,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5156886817564378,
+        "macro_recall_all_36_classes": 0.4440652537347103,
+        "macro_f1_top1": 0.5079653576122645
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6888667552014166,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6710880152153224,
+        "macro_recall_all_36_classes": 0.5778813464354164,
+        "macro_f1_top1": 0.6674786331273775
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7591190792386011,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7422079511730211,
+        "macro_recall_all_36_classes": 0.6391235135101015,
+        "macro_f1_top1": 0.7428684986700025
+      }
+    },
+    "10.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.25796812749003983,
+        "top3_accuracy": 0.5903054448871182,
+        "top5_accuracy": 0.7799690128375387,
+        "macro_recall": 0.2325460992001867,
+        "macro_recall_all_36_classes": 0.2002480298668274,
+        "macro_f1_top1": 0.20245697198021523
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.5289508632138115,
+        "top3_accuracy": 0.8795042054006198,
+        "top5_accuracy": 0.9762726870296592,
+        "macro_recall": 0.5151354940208165,
+        "macro_recall_all_36_classes": 0.44358889762903636,
+        "macro_f1_top1": 0.5065110871990163
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.6888667552014166,
+        "top3_accuracy": 0.9597830898627712,
+        "top5_accuracy": 0.999667994687915,
+        "macro_recall": 0.6710880152153224,
+        "macro_recall_all_36_classes": 0.5778813464354164,
+        "macro_f1_top1": 0.6674786331273775
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.7583886675520142,
+        "top3_accuracy": 0.9762284196547145,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.7413890801124234,
+        "macro_recall_all_36_classes": 0.6384183745412535,
+        "macro_f1_top1": 0.7413375187164429
+      }
+    }
+  },
+  "tree_augmented_naive_bayes_alpha": 1.0,
+  "tree_augmented_naive_bayes_results_by_cap": {
+    "1": {
+      "scenarios": 45180,
+      "classes_supported_in_these_scenarios": 31,
+      "average_known_positive_features": 1.0,
+      "top1_accuracy": 0.23638778220451528,
+      "top3_accuracy": 0.5907481186365648,
+      "top5_accuracy": 0.7806551571491811,
+      "macro_recall": 0.20433000312881253,
+      "macro_recall_all_36_classes": 0.1759508360275886,
+      "macro_f1_top1": 0.17362270767810567
+    },
+    "2": {
+      "scenarios": 45180,
+      "classes_supported_in_these_scenarios": 31,
+      "average_known_positive_features": 1.955511288180611,
+      "top1_accuracy": 0.5173306772908367,
+      "top3_accuracy": 0.8717131474103585,
+      "top5_accuracy": 0.9787737937140327,
+      "macro_recall": 0.4880076314664256,
+      "macro_recall_all_36_classes": 0.4202287937627554,
+      "macro_f1_top1": 0.4727998119847972
+    },
+    "3": {
+      "scenarios": 45180,
+      "classes_supported_in_these_scenarios": 31,
+      "average_known_positive_features": 2.6779548472775563,
+      "top1_accuracy": 0.6674413457281984,
+      "top3_accuracy": 0.9422310756972112,
+      "top5_accuracy": 0.999667994687915,
+      "macro_recall": 0.6376771418035083,
+      "macro_recall_all_36_classes": 0.5491108721085767,
+      "macro_f1_top1": 0.6258049293507806
+    },
+    "4": {
+      "scenarios": 45180,
+      "classes_supported_in_these_scenarios": 31,
+      "average_known_positive_features": 3.1531651173085438,
+      "top1_accuracy": 0.729393536963258,
+      "top3_accuracy": 0.9551571491810535,
+      "top5_accuracy": 1.0,
+      "macro_recall": 0.6994201699477204,
+      "macro_recall_all_36_classes": 0.6022784796772038,
+      "macro_f1_top1": 0.6889518624213129
+    }
+  },
+  "masked_input_logistic_C_grid": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "masked_input_logistic_results_by_C_then_cap": {
+    "0.1": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.25546702080566625,
+        "top3_accuracy": 0.631983178397521,
+        "top5_accuracy": 0.798605577689243,
+        "macro_recall": 0.2611574088693705,
+        "macro_recall_all_36_classes": 0.2248855465264023,
+        "macro_f1_top1": 0.1875570145350963
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.6091633466135458,
+        "top3_accuracy": 0.9272465692784417,
+        "top5_accuracy": 0.9864984506418769,
+        "macro_recall": 0.6194253978354238,
+        "macro_recall_all_36_classes": 0.5333940925805039,
+        "macro_f1_top1": 0.5930087322128936
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.7672421425409474,
+        "top3_accuracy": 0.9810756972111554,
+        "top5_accuracy": 0.9993581230633023,
+        "macro_recall": 0.7642123975528644,
+        "macro_recall_all_36_classes": 0.6580717867816331,
+        "macro_f1_top1": 0.759144320927036
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.8261841522797698,
+        "top3_accuracy": 0.9905046480743692,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.8186469495576937,
+        "macro_recall_all_36_classes": 0.7049459843413475,
+        "macro_f1_top1": 0.8170630756775801
+      }
+    },
+    "1.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.25411686586985394,
+        "top3_accuracy": 0.6296812749003984,
+        "top5_accuracy": 0.7986498450641877,
+        "macro_recall": 0.25647999246671216,
+        "macro_recall_all_36_classes": 0.22085777129077988,
+        "macro_f1_top1": 0.18645125681621022
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.6063966356795042,
+        "top3_accuracy": 0.9281097830898628,
+        "top5_accuracy": 0.9872509960159362,
+        "macro_recall": 0.6139582912375231,
+        "macro_recall_all_36_classes": 0.5286863063434226,
+        "macro_f1_top1": 0.5893561755884049
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.7667109340416113,
+        "top3_accuracy": 0.9820274457724657,
+        "top5_accuracy": 0.9993581230633023,
+        "macro_recall": 0.7640222682619044,
+        "macro_recall_all_36_classes": 0.6579080643366398,
+        "macro_f1_top1": 0.7586083574512483
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.8260956175298805,
+        "top3_accuracy": 0.9911686586985392,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.8186947113210745,
+        "macro_recall_all_36_classes": 0.7049871125264807,
+        "macro_f1_top1": 0.8170540524400267
+      }
+    },
+    "10.0": {
+      "1": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.2530987162461266,
+        "top3_accuracy": 0.6296812749003984,
+        "top5_accuracy": 0.7988490482514387,
+        "macro_recall": 0.256086974594135,
+        "macro_recall_all_36_classes": 0.22051933923383843,
+        "macro_f1_top1": 0.1854266526355197
+      },
+      "2": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 1.955511288180611,
+        "top1_accuracy": 0.601128818061089,
+        "top3_accuracy": 0.9281097830898628,
+        "top5_accuracy": 0.9872509960159362,
+        "macro_recall": 0.6099038453464026,
+        "macro_recall_all_36_classes": 0.5251949779371802,
+        "macro_f1_top1": 0.5862064403767232
+      },
+      "3": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 2.6779548472775563,
+        "top1_accuracy": 0.7667109340416113,
+        "top3_accuracy": 0.9822930500221337,
+        "top5_accuracy": 0.9993581230633023,
+        "macro_recall": 0.7640222682619044,
+        "macro_recall_all_36_classes": 0.6579080643366398,
+        "macro_f1_top1": 0.7586083574512483
+      },
+      "4": {
+        "scenarios": 45180,
+        "classes_supported_in_these_scenarios": 31,
+        "average_known_positive_features": 3.1531651173085438,
+        "top1_accuracy": 0.8260956175298805,
+        "top3_accuracy": 0.9911686586985392,
+        "top5_accuracy": 1.0,
+        "macro_recall": 0.8186947113210745,
+        "macro_recall_all_36_classes": 0.7049871125264807,
+        "macro_f1_top1": 0.8170540524400267
+      }
+    }
+  },
+  "scenario_definition": "For each validation row with at least one positive feature, randomly keep up to the cap of its positive features; every other feature is unknown. No negative feature values are supplied.",
+  "limitations": [
+    "Associations verified in the raw source may still be clinically implausible or reflect source-generation artifacts.",
+    "The random positive subset is a controlled simulation, not real user language or a curated disease-specific report.",
+    "Validation metrics were used to compare candidates; they are not final test results.",
+    "Normalized Naive Bayes scores are not guaranteed to be calibrated clinical probabilities."
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "source_name": "MedlinePlus",
+  "conditions": [
+    {
+      "canonical_label": "Hypoglycemia",
+      "display_name": "Low blood sugar (hypoglycemia)",
+      "definition": "A lower-than-normal level of glucose, or sugar, in the blood.",
+      "source_url": "https://medlineplus.gov/hypoglycemia.html"
+    },
+    {
+      "canonical_label": "Obstructive sleep apnea",
+      "display_name": "Obstructive sleep apnea",
+      "definition": "A sleep disorder in which the upper airway repeatedly narrows or closes, briefly reducing or stopping breathing during sleep.",
+      "source_url": "https://medlineplus.gov/sleepapnea.html"
+    },
+    {
+      "canonical_label": "Iron deficiency anemia",
+      "display_name": "Iron-deficiency anemia",
+      "definition": "A type of anemia caused by too little iron to make enough hemoglobin, the protein that carries oxygen in red blood cells.",
+      "source_url": "https://medlineplus.gov/anemia.html"
+    },
+    {
+      "canonical_label": "Concussion",
+      "display_name": "Concussion",
+      "definition": "A brain injury caused by a blow or jolt that temporarily affects how the brain functions.",
+      "source_url": "https://medlineplus.gov/concussion.html"
+    },
+    {
+      "canonical_label": "Gout",
+      "display_name": "Gout",
+      "definition": "A form of inflammatory arthritis in which uric-acid crystals build up in a joint and can trigger sudden pain and swelling.",
+      "source_url": "https://medlineplus.gov/gout.html"
+    },
+    {
+      "canonical_label": "Seasonal allergies",
+      "display_name": "Seasonal allergies",
+      "definition": "An immune reaction to seasonal substances such as pollen, often causing sneezing, a runny nose, or itchy eyes.",
+      "source_url": "https://medlineplus.gov/hayfever.html"
+    },
+    {
+      "canonical_label": "Gastrointestinal hemorrhage",
+      "display_name": "Digestive-tract bleeding",
+      "definition": "Bleeding from somewhere in the digestive tract, which extends from the esophagus to the anus.",
+      "source_url": "https://medlineplus.gov/gastrointestinalbleeding.html"
+    },
+    {
+      "canonical_label": "Esophagitis",
+      "display_name": "Esophagus inflammation (esophagitis)",
+      "definition": "Inflammation or irritation of the esophagus, the tube that carries food from the mouth to the stomach.",
+      "source_url": "https://medlineplus.gov/esophagusdisorders.html"
+    },
+    {
+      "canonical_label": "Sepsis",
+      "display_name": "Sepsis",
+      "definition": "A life-threatening response to infection that can damage the body's tissues and organs.",
+      "source_url": "https://medlineplus.gov/sepsis.html"
+    },
+    {
+      "canonical_label": "Strep throat",
+      "display_name": "Strep throat",
+      "definition": "A throat infection caused by group A Streptococcus bacteria.",
+      "source_url": "https://medlineplus.gov/streptococcalinfections.html"
+    },
+    {
+      "canonical_label": "Anxiety",
+      "display_name": "Anxiety",
+      "definition": "A feeling of fear or worry; in an anxiety disorder, it can be intense or persistent enough to interfere with daily life.",
+      "source_url": "https://medlineplus.gov/anxiety.html"
+    },
+    {
+      "canonical_label": "Acute bronchiolitis",
+      "display_name": "Acute bronchiolitis",
+      "definition": "A sudden infection and swelling of the small airways in the lungs, usually caused by a virus and seen most often in infants and young children.",
+      "source_url": "https://medlineplus.gov/respiratorysyncytialvirusinfections.html"
+    },
+    {
+      "canonical_label": "Carpal tunnel syndrome",
+      "display_name": "Carpal tunnel syndrome",
+      "definition": "Pressure on a nerve in the wrist that can cause tingling, numbness, weakness, or pain in the hand.",
+      "source_url": "https://medlineplus.gov/carpaltunnelsyndrome.html"
+    },
+    {
+      "canonical_label": "Heart failure",
+      "display_name": "Heart failure",
+      "definition": "A condition in which the heart cannot pump enough blood to meet the body's needs; it does not mean that the heart has stopped.",
+      "source_url": "https://medlineplus.gov/heartfailure.html"
+    },
+    {
+      "canonical_label": "Pulmonary embolism",
+      "display_name": "Pulmonary embolism",
+      "definition": "A blockage in an artery in the lungs, most often caused by a blood clot that traveled there from another part of the body.",
+      "source_url": "https://medlineplus.gov/pulmonaryembolism.html"
+    },
+    {
+      "canonical_label": "Benign prostatic hyperplasia",
+      "display_name": "Enlarged prostate (BPH)",
+      "definition": "A noncancerous enlargement of the prostate gland that can narrow the urine pathway and affect urination.",
+      "source_url": "https://medlineplus.gov/enlargedprostatebph.html"
+    },
+    {
+      "canonical_label": "Heart attack",
+      "display_name": "Heart attack",
+      "definition": "Damage to heart muscle that happens when blood flow to part of the heart is suddenly blocked.",
+      "source_url": "https://medlineplus.gov/heartattack.html"
+    },
+    {
+      "canonical_label": "Pyogenic skin infection",
+      "display_name": "Pus-forming skin infection",
+      "definition": "A bacterial skin infection that forms pus, such as a boil or an abscess.",
+      "source_url": "https://medlineplus.gov/staphylococcalinfections.html"
+    },
+    {
+      "canonical_label": "Sickle cell crisis",
+      "display_name": "Sickle cell pain crisis",
+      "definition": "An episode in sickle cell disease when misshapen red blood cells block small blood vessels and often cause significant pain.",
+      "source_url": "https://medlineplus.gov/sicklecelldisease.html"
+    },
+    {
+      "canonical_label": "Bell palsy",
+      "display_name": "Bell's palsy",
+      "definition": "Sudden weakness of the facial muscles, usually on one side of the face, related to a problem with the facial nerve.",
+      "source_url": "https://medlineplus.gov/bellspalsy.html"
+    },
+    {
+      "canonical_label": "Alcohol withdrawal",
+      "display_name": "Alcohol withdrawal",
+      "definition": "Symptoms that can occur when a person who has been drinking heavily for a long time suddenly stops or sharply reduces drinking. It can become dangerous and needs medical support.",
+      "source_url": "https://medlineplus.gov/alcoholusedisorderaudtreatment.html"
+    },
+    {
+      "canonical_label": "Eczema",
+      "display_name": "Eczema",
+      "definition": "A group of skin conditions that commonly cause dry, itchy, and inflamed skin.",
+      "source_url": "https://medlineplus.gov/eczema.html"
+    },
+    {
+      "canonical_label": "Acute pancreatitis",
+      "display_name": "Acute pancreatitis",
+      "definition": "Sudden inflammation of the pancreas, a gland that helps with digestion and blood-sugar control.",
+      "source_url": "https://medlineplus.gov/pancreatitis.html"
+    },
+    {
+      "canonical_label": "Diverticulitis",
+      "display_name": "Diverticulitis",
+      "definition": "Inflammation or infection of small pouches that can form in the wall of the colon.",
+      "source_url": "https://medlineplus.gov/diverticulosisanddiverticulitis.html"
+    },
+    {
+      "canonical_label": "Angina",
+      "display_name": "Angina",
+      "definition": "Chest discomfort caused by reduced blood flow to the heart muscle; it is a symptom, not the same thing as a heart attack.",
+      "source_url": "https://medlineplus.gov/angina.html"
+    },
+    {
+      "canonical_label": "Common cold",
+      "display_name": "Common cold",
+      "definition": "A usually mild viral infection of the upper airways, especially the nose and throat.",
+      "source_url": "https://medlineplus.gov/commoncold.html"
+    },
+    {
+      "canonical_label": "Labyrinthitis",
+      "display_name": "Labyrinthitis",
+      "definition": "Inflammation affecting the inner ear's balance system, which can cause a spinning sensation called vertigo and sometimes hearing changes.",
+      "source_url": "https://medlineplus.gov/dizzinessandvertigo.html"
+    },
+    {
+      "canonical_label": "Osteoarthritis",
+      "display_name": "Osteoarthritis",
+      "definition": "A joint condition in which protective cartilage gradually breaks down, often leading to pain and stiffness.",
+      "source_url": "https://medlineplus.gov/osteoarthritis.html"
+    },
+    {
+      "canonical_label": "Croup",
+      "display_name": "Croup",
+      "definition": "An infection that causes swelling around the voice box and windpipe, often leading to a barking cough and hoarse voice.",
+      "source_url": "https://medlineplus.gov/croup.html"
+    },
+    {
+      "canonical_label": "Rheumatoid arthritis",
+      "display_name": "Rheumatoid arthritis",
+      "definition": "An autoimmune disease in which the immune system causes inflammation in joints, leading to pain, swelling, or stiffness.",
+      "source_url": "https://medlineplus.gov/rheumatoidarthritis.html"
+    },
+    {
+      "canonical_label": "Spontaneous abortion",
+      "display_name": "Miscarriage (spontaneous abortion)",
+      "definition": "The medical term for an unintended loss of a pregnancy.",
+      "source_url": "https://medlineplus.gov/miscarriage.html"
+    },
+    {
+      "canonical_label": "Hemorrhoids",
+      "display_name": "Hemorrhoids",
+      "definition": "Swollen veins in or around the anus or lower rectum that may cause discomfort or bleeding.",
+      "source_url": "https://medlineplus.gov/hemorrhoids.html"
+    },
+    {
+      "canonical_label": "Pneumonia",
+      "display_name": "Pneumonia",
+      "definition": "An infection in one or both lungs that can inflame the air sacs and cause them to fill with fluid or pus.",
+      "source_url": "https://medlineplus.gov/pneumonia.html"
+    },
+    {
+      "canonical_label": "Vaginitis",
+      "display_name": "Vaginitis",
+      "definition": "Inflammation or infection of the vagina, which can cause irritation, itching, pain, or discharge.",
+      "source_url": "https://medlineplus.gov/vaginitis.html"
+    },
+    {
+      "canonical_label": "Idiopathic painful menstruation",
+      "display_name": "Primary menstrual cramps",
+      "definition": "Painful menstrual cramps without another identified pelvic condition causing the pain.",
+      "source_url": "https://medlineplus.gov/periodpain.html"
+    },
+    {
+      "canonical_label": "Hiatal hernia",
+      "display_name": "Hiatal hernia",
+      "definition": "A condition in which part of the stomach pushes up through an opening in the diaphragm into the chest.",
+      "source_url": "https://medlineplus.gov/hiatalhernia.html"
+    }
+  ]
+}

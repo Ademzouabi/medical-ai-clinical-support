@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+frontend/node_modules/
+frontend/dist/
 .venv/
 venv/
 .env
@@ -12,3 +14,4 @@ venv/
 *.rar
 Final_Augmented_dataset_Diseases_and_Symptoms.csv
 mesh2026.nt.gz
+data/runtime/

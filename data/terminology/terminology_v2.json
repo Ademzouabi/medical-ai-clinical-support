@@ -1,0 +1,401 @@
+{
+  "vocabulary_version": "2.0",
+  "source_schema": "config/v2/feature_schema.json",
+  "features": [
+    {
+      "feature": "fever",
+      "preferred_term": "fever",
+      "synonyms": [
+        "febrile",
+        "high temperature",
+        "feverish"
+      ]
+    },
+    {
+      "feature": "cough",
+      "preferred_term": "cough",
+      "synonyms": [
+        "coughing"
+      ]
+    },
+    {
+      "feature": "dyspnea",
+      "preferred_term": "dyspnea",
+      "synonyms": [
+        "shortness of breath",
+        "breathlessness",
+        "difficulty breathing",
+        "short of breath",
+        "out of breath",
+        "cannot catch my breath",
+        "cant catch my breath"
+      ]
+    },
+    {
+      "feature": "wheezing",
+      "preferred_term": "wheezing",
+      "synonyms": [
+        "wheeze"
+      ]
+    },
+    {
+      "feature": "sore_throat",
+      "preferred_term": "sore throat",
+      "synonyms": [
+        "throat pain",
+        "my throat hurts",
+        "throat hurts",
+        "painful throat"
+      ]
+    },
+    {
+      "feature": "nasal_congestion",
+      "preferred_term": "nasal congestion",
+      "synonyms": [
+        "stuffy nose",
+        "blocked nose"
+      ]
+    },
+    {
+      "feature": "sneezing",
+      "preferred_term": "sneezing",
+      "synonyms": [
+        "sneeze"
+      ]
+    },
+    {
+      "feature": "diarrhea",
+      "preferred_term": "diarrhea",
+      "synonyms": [
+        "diarrhoea",
+        "loose stools"
+      ]
+    },
+    {
+      "feature": "constipation",
+      "preferred_term": "constipation",
+      "synonyms": [
+        "constipated"
+      ]
+    },
+    {
+      "feature": "headache",
+      "preferred_term": "headache",
+      "synonyms": [
+        "head pain",
+        "my head hurts",
+        "head hurts"
+      ]
+    },
+    {
+      "feature": "palpitations",
+      "preferred_term": "palpitations",
+      "synonyms": [
+        "heart palpitations",
+        "racing heartbeat",
+        "irregular heartbeat"
+      ]
+    },
+    {
+      "feature": "joint_pain",
+      "preferred_term": "joint pain",
+      "synonyms": [
+        "painful joints",
+        "my joints ache",
+        "joints ache",
+        "aching joints"
+      ]
+    },
+    {
+      "feature": "joint_swelling",
+      "preferred_term": "joint swelling",
+      "synonyms": [
+        "swollen joints"
+      ]
+    },
+    {
+      "feature": "back_pain",
+      "preferred_term": "back pain",
+      "synonyms": [
+        "pain in my back"
+      ]
+    },
+    {
+      "feature": "pelvic_pain",
+      "preferred_term": "pelvic pain",
+      "synonyms": [
+        "pain in the pelvis"
+      ]
+    },
+    {
+      "feature": "vaginal_discharge",
+      "preferred_term": "vaginal discharge",
+      "synonyms": []
+    },
+    {
+      "feature": "skin_rash",
+      "preferred_term": "skin rash",
+      "synonyms": [
+        "rash"
+      ]
+    },
+    {
+      "feature": "peripheral_edema",
+      "preferred_term": "peripheral edema",
+      "synonyms": [
+        "peripheral oedema",
+        "swelling in the legs",
+        "swollen ankles",
+        "my ankles are swollen",
+        "ankles are swollen"
+      ]
+    },
+    {
+      "feature": "fatigue",
+      "preferred_term": "fatigue",
+      "synonyms": [
+        "tiredness",
+        "feeling unusually tired"
+      ]
+    },
+    {
+      "feature": "dysphagia",
+      "preferred_term": "dysphagia",
+      "synonyms": [
+        "difficulty in swallowing",
+        "difficulty swallowing",
+        "trouble swallowing"
+      ]
+    },
+    {
+      "feature": "syncope",
+      "preferred_term": "syncope",
+      "synonyms": [
+        "fainting",
+        "passed out",
+        "loss of consciousness"
+      ]
+    },
+    {
+      "feature": "dysuria",
+      "preferred_term": "dysuria",
+      "synonyms": [
+        "painful urination",
+        "pain when urinating",
+        "burning urination"
+      ]
+    },
+    {
+      "feature": "pruritus",
+      "preferred_term": "pruritus",
+      "synonyms": [
+        "itching of skin",
+        "itchy skin",
+        "itching",
+        "itchy",
+        "my skin is itchy"
+      ]
+    },
+    {
+      "feature": "myalgia",
+      "preferred_term": "myalgia",
+      "synonyms": [
+        "muscle pain",
+        "muscle aches",
+        "body aches"
+      ]
+    },
+    {
+      "feature": "loss_of_appetite",
+      "preferred_term": "loss of appetite",
+      "synonyms": [
+        "decreased appetite",
+        "poor appetite"
+      ]
+    },
+    {
+      "feature": "sharp chest pain",
+      "preferred_term": "sharp chest pain",
+      "synonyms": [
+        "stabbing chest pain",
+        "sharp pain in my chest",
+        "stabbing pain in my chest"
+      ]
+    },
+    {
+      "feature": "burning chest pain",
+      "preferred_term": "burning chest pain",
+      "synonyms": [
+        "burning sensation in chest",
+        "burning feeling in my chest",
+        "burning sensation in my chest",
+        "my chest has a burning feeling"
+      ]
+    },
+    {
+      "feature": "nausea",
+      "preferred_term": "nausea",
+      "synonyms": [
+        "nauseated",
+        "feeling sick to my stomach"
+      ]
+    },
+    {
+      "feature": "vomiting",
+      "preferred_term": "vomiting",
+      "synonyms": [
+        "vomited",
+        "throwing up",
+        "threw up"
+      ]
+    },
+    {
+      "feature": "sharp abdominal pain",
+      "preferred_term": "sharp abdominal pain",
+      "synonyms": [
+        "stabbing abdominal pain"
+      ]
+    },
+    {
+      "feature": "burning abdominal pain",
+      "preferred_term": "burning abdominal pain",
+      "synonyms": [
+        "burning stomach pain"
+      ]
+    },
+    {
+      "feature": "upper abdominal pain",
+      "preferred_term": "upper abdominal pain",
+      "synonyms": [
+        "upper stomach pain"
+      ]
+    },
+    {
+      "feature": "lower abdominal pain",
+      "preferred_term": "lower abdominal pain",
+      "synonyms": [
+        "lower stomach pain",
+        "pain in my lower abdomen",
+        "pain in lower abdomen",
+        "lower belly pain"
+      ]
+    },
+    {
+      "feature": "heartburn",
+      "preferred_term": "heartburn",
+      "synonyms": [
+        "acid reflux",
+        "burning in the chest after eating"
+      ]
+    },
+    {
+      "feature": "blood in stool",
+      "preferred_term": "blood in stool",
+      "synonyms": [
+        "bloody stool"
+      ]
+    },
+    {
+      "feature": "rectal bleeding",
+      "preferred_term": "rectal bleeding",
+      "synonyms": [
+        "bleeding from the rectum"
+      ]
+    },
+    {
+      "feature": "vomiting blood",
+      "preferred_term": "vomiting blood",
+      "synonyms": [
+        "blood in vomit",
+        "bloody vomit"
+      ]
+    },
+    {
+      "feature": "dizziness",
+      "preferred_term": "dizziness",
+      "synonyms": [
+        "dizzy",
+        "lightheadedness",
+        "light headed",
+        "lightheaded"
+      ]
+    },
+    {
+      "feature": "sweating",
+      "preferred_term": "sweating",
+      "synonyms": [
+        "perspiration",
+        "sweaty"
+      ]
+    },
+    {
+      "feature": "intermenstrual bleeding",
+      "preferred_term": "intermenstrual bleeding",
+      "synonyms": [
+        "bleeding between periods",
+        "spotting between periods"
+      ]
+    },
+    {
+      "feature": "spotting or bleeding during pregnancy",
+      "preferred_term": "spotting or bleeding during pregnancy",
+      "synonyms": [
+        "bleeding while pregnant",
+        "spotting while pregnant"
+      ]
+    },
+    {
+      "feature": "frequent urination",
+      "preferred_term": "frequent urination",
+      "synonyms": [
+        "urinating frequently",
+        "peeing frequently"
+      ]
+    },
+    {
+      "feature": "excessive urination at night",
+      "preferred_term": "excessive urination at night",
+      "synonyms": [
+        "frequent urination at night",
+        "nocturia",
+        "waking up at night to pee",
+        "waking up at night to urinate"
+      ]
+    },
+    {
+      "feature": "skin lesion",
+      "preferred_term": "skin lesion",
+      "synonyms": [
+        "skin lesions",
+        "skin sore"
+      ]
+    },
+    {
+      "feature": "apnea",
+      "preferred_term": "apnea",
+      "synonyms": [
+        "apnoea",
+        "breathing pauses during sleep",
+        "stopped breathing during sleep"
+      ]
+    },
+    {
+      "feature": "paresthesia",
+      "preferred_term": "paresthesia",
+      "synonyms": [
+        "pins and needles",
+        "tingling",
+        "numbness and tingling",
+        "numbness"
+      ]
+    },
+    {
+      "feature": "chills",
+      "preferred_term": "chills",
+      "synonyms": [
+        "shivering",
+        "feeling cold and shivery"
+      ]
+    }
+  ]
+}

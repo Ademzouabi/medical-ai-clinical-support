@@ -1,0 +1,423 @@
+{
+  "model": "MLPClassifier",
+  "purpose": "Exploratory test evaluation; the test split was used in earlier model comparisons.",
+  "selected_parameters": {
+    "activation": "relu",
+    "alpha": 0.01,
+    "batch_size": "auto",
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": false,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      64
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.0003,
+    "max_fun": 15000,
+    "max_iter": 500,
+    "momentum": 0.9,
+    "n_iter_no_change": 10,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "selected_from_validation_report": {
+    "activation": "relu",
+    "alpha": 0.01,
+    "hidden_layer_sizes": [
+      64
+    ],
+    "learning_rate_init": 0.0003
+  },
+  "development_rows": 29120,
+  "test_rows": 6826,
+  "training_iterations": 159,
+  "max_iter": 500,
+  "feature_count": 47,
+  "feature_order": [
+    "fever",
+    "cough",
+    "dyspnea",
+    "wheezing",
+    "sore_throat",
+    "nasal_congestion",
+    "sneezing",
+    "diarrhea",
+    "constipation",
+    "headache",
+    "palpitations",
+    "joint_pain",
+    "joint_swelling",
+    "back_pain",
+    "pelvic_pain",
+    "vaginal_discharge",
+    "skin_rash",
+    "peripheral_edema",
+    "fatigue",
+    "dysphagia",
+    "syncope",
+    "dysuria",
+    "pruritus",
+    "myalgia",
+    "loss_of_appetite",
+    "sharp chest pain",
+    "burning chest pain",
+    "nausea",
+    "vomiting",
+    "sharp abdominal pain",
+    "burning abdominal pain",
+    "upper abdominal pain",
+    "lower abdominal pain",
+    "heartburn",
+    "blood in stool",
+    "rectal bleeding",
+    "vomiting blood",
+    "dizziness",
+    "sweating",
+    "intermenstrual bleeding",
+    "spotting or bleeding during pregnancy",
+    "frequent urination",
+    "excessive urination at night",
+    "skin lesion",
+    "apnea",
+    "paresthesia",
+    "chills"
+  ],
+  "disease_labels": [
+    "hypoglycemia",
+    "obstructive sleep apnea (osa)",
+    "iron deficiency anemia",
+    "concussion",
+    "gout",
+    "seasonal allergies (hay fever)",
+    "gastrointestinal hemorrhage",
+    "esophagitis",
+    "sepsis",
+    "strep throat",
+    "anxiety",
+    "acute bronchiolitis",
+    "carpal tunnel syndrome",
+    "heart failure",
+    "pulmonary embolism",
+    "benign prostatic hyperplasia (bph)",
+    "heart attack",
+    "pyogenic skin infection",
+    "sickle cell crisis",
+    "bell palsy",
+    "alcohol withdrawal",
+    "eczema",
+    "acute pancreatitis",
+    "diverticulitis",
+    "angina",
+    "common cold",
+    "labyrinthitis",
+    "osteoarthritis",
+    "croup",
+    "rheumatoid arthritis",
+    "spontaneous abortion",
+    "hemorrhoids",
+    "pneumonia",
+    "vaginitis",
+    "idiopathic painful menstruation",
+    "hiatal hernia"
+  ],
+  "test_support_by_disease": {
+    "hypoglycemia": 237,
+    "obstructive sleep apnea (osa)": 233,
+    "iron deficiency anemia": 137,
+    "concussion": 243,
+    "gout": 0,
+    "seasonal allergies (hay fever)": 174,
+    "gastrointestinal hemorrhage": 243,
+    "esophagitis": 243,
+    "sepsis": 183,
+    "strep throat": 242,
+    "anxiety": 284,
+    "acute bronchiolitis": 241,
+    "carpal tunnel syndrome": 0,
+    "heart failure": 183,
+    "pulmonary embolism": 163,
+    "benign prostatic hyperplasia (bph)": 321,
+    "heart attack": 182,
+    "pyogenic skin infection": 116,
+    "sickle cell crisis": 182,
+    "bell palsy": 165,
+    "alcohol withdrawal": 138,
+    "eczema": 232,
+    "acute pancreatitis": 242,
+    "diverticulitis": 243,
+    "angina": 174,
+    "common cold": 181,
+    "labyrinthitis": 142,
+    "osteoarthritis": 224,
+    "croup": 180,
+    "rheumatoid arthritis": 95,
+    "spontaneous abortion": 237,
+    "hemorrhoids": 181,
+    "pneumonia": 243,
+    "vaginitis": 178,
+    "idiopathic painful menstruation": 183,
+    "hiatal hernia": 181
+  },
+  "diseases_without_test_support": [
+    "carpal tunnel syndrome",
+    "gout"
+  ],
+  "metrics": {
+    "accuracy": 0.7934368590682684,
+    "macro_f1_supported_test_diseases": 0.7696476158497833,
+    "macro_f1_all_36_diseases": 0.7268894149692398,
+    "weighted_f1": 0.7877628634193894
+  },
+  "classification_report": {
+    "hypoglycemia": {
+      "precision": 0.7770491803278688,
+      "recall": 1.0,
+      "f1-score": 0.8745387453874539,
+      "support": 237.0
+    },
+    "obstructive sleep apnea (osa)": {
+      "precision": 0.9708333333333333,
+      "recall": 1.0,
+      "f1-score": 0.985200845665962,
+      "support": 233.0
+    },
+    "iron deficiency anemia": {
+      "precision": 1.0,
+      "recall": 0.948905109489051,
+      "f1-score": 0.9737827715355806,
+      "support": 137.0
+    },
+    "concussion": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8024691358024691,
+      "f1-score": 0.8176100628930818,
+      "support": 243.0
+    },
+    "gout": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "seasonal allergies (hay fever)": {
+      "precision": 0.35655737704918034,
+      "recall": 1.0,
+      "f1-score": 0.525679758308157,
+      "support": 174.0
+    },
+    "gastrointestinal hemorrhage": {
+      "precision": 0.9956896551724138,
+      "recall": 0.9506172839506173,
+      "f1-score": 0.9726315789473684,
+      "support": 243.0
+    },
+    "esophagitis": {
+      "precision": 0.9699570815450643,
+      "recall": 0.9300411522633745,
+      "f1-score": 0.9495798319327731,
+      "support": 243.0
+    },
+    "sepsis": {
+      "precision": 0.901840490797546,
+      "recall": 0.8032786885245902,
+      "f1-score": 0.8497109826589595,
+      "support": 183.0
+    },
+    "strep throat": {
+      "precision": 1.0,
+      "recall": 0.8347107438016529,
+      "f1-score": 0.9099099099099099,
+      "support": 242.0
+    },
+    "anxiety": {
+      "precision": 0.5581395348837209,
+      "recall": 0.7605633802816901,
+      "f1-score": 0.6438152011922503,
+      "support": 284.0
+    },
+    "acute bronchiolitis": {
+      "precision": 0.566579634464752,
+      "recall": 0.9004149377593361,
+      "f1-score": 0.6955128205128205,
+      "support": 241.0
+    },
+    "carpal tunnel syndrome": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "heart failure": {
+      "precision": 1.0,
+      "recall": 0.4371584699453552,
+      "f1-score": 0.6083650190114068,
+      "support": 183.0
+    },
+    "pulmonary embolism": {
+      "precision": 0.5138888888888888,
+      "recall": 0.6809815950920245,
+      "f1-score": 0.5857519788918206,
+      "support": 163.0
+    },
+    "benign prostatic hyperplasia (bph)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 321.0
+    },
+    "heart attack": {
+      "precision": 1.0,
+      "recall": 0.9340659340659341,
+      "f1-score": 0.9659090909090909,
+      "support": 182.0
+    },
+    "pyogenic skin infection": {
+      "precision": 0.58,
+      "recall": 1.0,
+      "f1-score": 0.7341772151898734,
+      "support": 116.0
+    },
+    "sickle cell crisis": {
+      "precision": 0.4864864864864865,
+      "recall": 0.8901098901098901,
+      "f1-score": 0.629126213592233,
+      "support": 182.0
+    },
+    "bell palsy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 165.0
+    },
+    "alcohol withdrawal": {
+      "precision": 0.8571428571428571,
+      "recall": 0.21739130434782608,
+      "f1-score": 0.3468208092485549,
+      "support": 138.0
+    },
+    "eczema": {
+      "precision": 1.0,
+      "recall": 0.6379310344827587,
+      "f1-score": 0.7789473684210526,
+      "support": 232.0
+    },
+    "acute pancreatitis": {
+      "precision": 0.9098712446351931,
+      "recall": 0.8760330578512396,
+      "f1-score": 0.8926315789473684,
+      "support": 242.0
+    },
+    "diverticulitis": {
+      "precision": 1.0,
+      "recall": 0.9629629629629629,
+      "f1-score": 0.9811320754716981,
+      "support": 243.0
+    },
+    "angina": {
+      "precision": 0.6119402985074627,
+      "recall": 0.47126436781609193,
+      "f1-score": 0.5324675324675324,
+      "support": 174.0
+    },
+    "common cold": {
+      "precision": 0.7577319587628866,
+      "recall": 0.8121546961325967,
+      "f1-score": 0.784,
+      "support": 181.0
+    },
+    "labyrinthitis": {
+      "precision": 1.0,
+      "recall": 0.4225352112676056,
+      "f1-score": 0.594059405940594,
+      "support": 142.0
+    },
+    "osteoarthritis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 224.0
+    },
+    "croup": {
+      "precision": 0.6068965517241379,
+      "recall": 0.4888888888888889,
+      "f1-score": 0.5415384615384615,
+      "support": 180.0
+    },
+    "rheumatoid arthritis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 95.0
+    },
+    "spontaneous abortion": {
+      "precision": 1.0,
+      "recall": 0.890295358649789,
+      "f1-score": 0.9419642857142857,
+      "support": 237.0
+    },
+    "hemorrhoids": {
+      "precision": 1.0,
+      "recall": 0.9060773480662984,
+      "f1-score": 0.9507246376811594,
+      "support": 181.0
+    },
+    "pneumonia": {
+      "precision": 0.948051948051948,
+      "recall": 0.6008230452674898,
+      "f1-score": 0.7355163727959698,
+      "support": 243.0
+    },
+    "vaginitis": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 178.0
+    },
+    "idiopathic painful menstruation": {
+      "precision": 0.6976744186046512,
+      "recall": 0.819672131147541,
+      "f1-score": 0.7537688442211056,
+      "support": 183.0
+    },
+    "hiatal hernia": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9281767955801105,
+      "f1-score": 0.9464788732394366,
+      "support": 181.0
+    },
+    "accuracy": 0.7934368590682684,
+    "macro avg": {
+      "precision": 0.7740328198636398,
+      "recall": 0.7335422923207551,
+      "f1-score": 0.7268894149692398,
+      "support": 6826.0
+    },
+    "weighted avg": {
+      "precision": 0.8311440398530215,
+      "recall": 0.7934368590682684,
+      "f1-score": 0.7877628634193894,
+      "support": 6826.0
+    }
+  },
+  "input_sha256": {
+    "train_csv": "e42d9b74bca5089b5078fb3655cefb53ec396c731a78d71098b299909430c748",
+    "validation_csv": "79c6340a6f2566f64e20413139a0ba32124a03c5c5df89cf052f504cbb83ba73",
+    "test_csv": "9915e7e3aa74e083160538ab1c946aac143e2e6366768a4333eb25d4d7913241",
+    "standardized_csv": "cb11fdb8e1826b8c889ec89445322e01f131259a1d6fc222edda5fb839160153",
+    "feature_schema": "fa940a429f7f243cc81092734632783369b774469c36db1201595a6333ffb2f8",
+    "disease_scope": "e5c90a972b2146705bee896338e68e1877c03bcb5da7a55732e036b1ac8d4c13",
+    "split_audit": "438733d962ccdabf53310722e9d771847a472b58d4aa68c19ca680ac47ea5ec9",
+    "tuning_report": "b761a6dea043fe9913bd38c52f4430d7802d81c430862eec8c8fca0a0d8c402f"
+  },
+  "test_used_for_mlp_tuning": false,
+  "test_previously_used_for_other_model_comparisons": true,
+  "independent_final_benchmark": false
+}

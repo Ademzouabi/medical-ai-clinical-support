@@ -1188,7 +1188,7 @@ def run_test(test_number, test_case):
     expected_features = test_case.get("expected_features")
 
     if expected_features is not None:
-        features, feature_sources = concepts_to_features(matches)
+        features, _ = concepts_to_features(matches)
 
         for feature_name, expected_value in expected_features.items():
             actual_value = features.get(feature_name)
@@ -1220,7 +1220,7 @@ def run_test(test_number, test_case):
             print("       - No matches")
 
         if expected_features is not None:
-            features, feature_sources = concepts_to_features(matches)
+            features, _ = concepts_to_features(matches)
 
             print("\n       Actual ML features:")
 

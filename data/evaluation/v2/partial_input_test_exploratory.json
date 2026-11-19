@@ -1,0 +1,251 @@
+{
+  "report_type": "v2_partial_input_test_evaluation_exploratory",
+  "test_rows": 6826,
+  "test_diseases_present": [
+    "acute bronchiolitis",
+    "acute pancreatitis",
+    "alcohol withdrawal",
+    "angina",
+    "anxiety",
+    "bell palsy",
+    "benign prostatic hyperplasia (bph)",
+    "common cold",
+    "concussion",
+    "croup",
+    "diverticulitis",
+    "eczema",
+    "esophagitis",
+    "gastrointestinal hemorrhage",
+    "heart attack",
+    "heart failure",
+    "hemorrhoids",
+    "hiatal hernia",
+    "hypoglycemia",
+    "idiopathic painful menstruation",
+    "iron deficiency anemia",
+    "labyrinthitis",
+    "obstructive sleep apnea (osa)",
+    "osteoarthritis",
+    "pneumonia",
+    "pulmonary embolism",
+    "pyogenic skin infection",
+    "rheumatoid arthritis",
+    "seasonal allergies (hay fever)",
+    "sepsis",
+    "sickle cell crisis",
+    "spontaneous abortion",
+    "strep throat",
+    "vaginitis"
+  ],
+  "test_diseases_absent": [
+    "carpal tunnel syndrome",
+    "gout"
+  ],
+  "test_rows_with_at_least_one_positive_feature": 6826,
+  "test_class_support_with_positive_features": {
+    "acute bronchiolitis": 241,
+    "acute pancreatitis": 242,
+    "alcohol withdrawal": 138,
+    "angina": 174,
+    "anxiety": 284,
+    "bell palsy": 165,
+    "benign prostatic hyperplasia (bph)": 321,
+    "common cold": 181,
+    "concussion": 243,
+    "croup": 180,
+    "diverticulitis": 243,
+    "eczema": 232,
+    "esophagitis": 243,
+    "gastrointestinal hemorrhage": 243,
+    "heart attack": 182,
+    "heart failure": 183,
+    "hemorrhoids": 181,
+    "hiatal hernia": 181,
+    "hypoglycemia": 237,
+    "idiopathic painful menstruation": 183,
+    "iron deficiency anemia": 137,
+    "labyrinthitis": 142,
+    "obstructive sleep apnea (osa)": 233,
+    "osteoarthritis": 224,
+    "pneumonia": 243,
+    "pulmonary embolism": 163,
+    "pyogenic skin infection": 116,
+    "rheumatoid arthritis": 95,
+    "seasonal allergies (hay fever)": 174,
+    "sepsis": 183,
+    "sickle cell crisis": 182,
+    "spontaneous abortion": 237,
+    "strep throat": 242,
+    "vaginitis": 178
+  },
+  "diseases_without_positive_feature_rows_in_test": [
+    "carpal tunnel syndrome",
+    "gout"
+  ],
+  "all_unknown_test_rows": {
+    "rows": 0,
+    "fraction_of_test": 0.0,
+    "training_prior_top1_label": "hypoglycemia",
+    "prior_top1_accuracy_on_these_rows": null
+  },
+  "candidate_settings_frozen_from_validation": {
+    "bernoulli_alpha": 1.0,
+    "tree_augmented_naive_bayes_alpha": 1.0,
+    "masked_input_logistic_C": 0.1
+  },
+  "repeats_per_row_and_cap": 10,
+  "max_known_positive_feature_caps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scenario_definition": "For each test row with at least one positive feature, randomly keep up to the cap of its positive features. Every other feature is unknown; no absent feature is inferred.",
+  "metrics_by_candidate_then_cap": {
+    "bernoulli_naive_bayes_alpha_1": {
+      "1": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.2835774978025198,
+        "top3_accuracy": 0.5972751245238793,
+        "top5_accuracy": 0.7481687664811016,
+        "macro_recall": 0.2462705550516708,
+        "macro_recall_all_36_classes": 0.2325888575488002,
+        "macro_f1_top1": 0.23464145582695917
+      },
+      "2": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.813800175798418,
+        "top1_accuracy": 0.5158951069440375,
+        "top3_accuracy": 0.8305742748315266,
+        "top5_accuracy": 0.9119542924113683,
+        "macro_recall": 0.480213376130966,
+        "macro_recall_all_36_classes": 0.45353485523480114,
+        "macro_f1_top1": 0.47330287460254256
+      },
+      "3": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.431878113096982,
+        "top1_accuracy": 0.6593173161441547,
+        "top3_accuracy": 0.8885877527102256,
+        "top5_accuracy": 0.9366832698505714,
+        "macro_recall": 0.624173293194616,
+        "macro_recall_all_36_classes": 0.5894969991282485,
+        "macro_f1_top1": 0.6216537997084876
+      },
+      "4": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.7767360093759157,
+        "top1_accuracy": 0.7003515968356285,
+        "top3_accuracy": 0.8981394667447993,
+        "top5_accuracy": 0.9370055669498975,
+        "macro_recall": 0.6651397345990065,
+        "macro_recall_all_36_classes": 0.628187527121284,
+        "macro_f1_top1": 0.6625462175570177
+      }
+    },
+    "tree_augmented_naive_bayes_alpha_1": {
+      "1": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.2683855845297392,
+        "top3_accuracy": 0.5865660709053618,
+        "top5_accuracy": 0.754160562554937,
+        "macro_recall": 0.23233187828769133,
+        "macro_recall_all_36_classes": 0.21942455171615294,
+        "macro_f1_top1": 0.2138132960374706
+      },
+      "2": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.813800175798418,
+        "top1_accuracy": 0.5032669205977146,
+        "top3_accuracy": 0.8219308526223263,
+        "top5_accuracy": 0.9134339290946382,
+        "macro_recall": 0.4605660762872427,
+        "macro_recall_all_36_classes": 0.4349790720490625,
+        "macro_f1_top1": 0.44257863527179625
+      },
+      "3": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.431878113096982,
+        "top1_accuracy": 0.630457075886317,
+        "top3_accuracy": 0.8790360386756519,
+        "top5_accuracy": 0.9366832698505714,
+        "macro_recall": 0.589443108898122,
+        "macro_recall_all_36_classes": 0.556696269514893,
+        "macro_f1_top1": 0.5756181966368908
+      },
+      "4": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.7767360093759157,
+        "top1_accuracy": 0.6718869030178728,
+        "top3_accuracy": 0.8884998535013184,
+        "top5_accuracy": 0.9370055669498975,
+        "macro_recall": 0.6314596602615667,
+        "macro_recall_all_36_classes": 0.5963785680248129,
+        "macro_f1_top1": 0.6181366203476591
+      }
+    },
+    "masked_input_logistic_regression_C_0_1": {
+      "1": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.0,
+        "top1_accuracy": 0.3153384119542924,
+        "top3_accuracy": 0.6308086727219455,
+        "top5_accuracy": 0.8115294462349839,
+        "macro_recall": 0.2982150130972684,
+        "macro_recall_all_36_classes": 0.2816475123696423,
+        "macro_f1_top1": 0.2390953392812655
+      },
+      "2": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 1.813800175798418,
+        "top1_accuracy": 0.6081306768239085,
+        "top3_accuracy": 0.8878552593026663,
+        "top5_accuracy": 0.9769411075300323,
+        "macro_recall": 0.5982132825919196,
+        "macro_recall_all_36_classes": 0.564979211336813,
+        "macro_f1_top1": 0.5801607493622606
+      },
+      "3": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.431878113096982,
+        "top1_accuracy": 0.7426311163199532,
+        "top3_accuracy": 0.9358775271022561,
+        "top5_accuracy": 0.9871813653677117,
+        "macro_recall": 0.7291485575988608,
+        "macro_recall_all_36_classes": 0.6886403043989241,
+        "macro_f1_top1": 0.7228439870031889
+      },
+      "4": {
+        "scenarios": 68260,
+        "classes_supported_in_these_scenarios": 34,
+        "average_known_positive_features": 2.7767360093759157,
+        "top1_accuracy": 0.7874157632581307,
+        "top3_accuracy": 0.9432903603867565,
+        "top5_accuracy": 0.9874011133899795,
+        "macro_recall": 0.7718509021369164,
+        "macro_recall_all_36_classes": 0.7289702964626434,
+        "macro_f1_top1": 0.767489720227778
+      }
+    }
+  },
+  "test_results_used_to_tune_or_select_candidates": false,
+  "test_set_reuse_note": "This is an exploratory evaluation. The project has previously inspected test results for other models, so it is not a pristine one-time final holdout for the overall project.",
+  "limitations": [
+    "The scenario selects observed positives from each true test row; it does not test symptom-text matching.",
+    "A disease with no positive-feature test examples cannot be assessed in the positive-symptom scenarios.",
+    "Model scores are rankings and have not been calibrated as clinical probabilities."
+  ]
+}

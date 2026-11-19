@@ -1,0 +1,148 @@
+"""Route-level tests for V2 sessions where local ASGI sockets are unavailable."""
+
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+from fastapi import HTTPException
+
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_DIR / "src"))
+
+import api as app_api
+from v2 import api as v2_api
+from v2.disease_definitions import DISEASE_DEFINITIONS
+from v2.partial_input_logistic_predictor import FEATURES
+from v2.session_store import SessionStore
+
+
+class V2ApiTests(unittest.TestCase):
+    def setUp(self):
+        v2_api.sessions.clear()
+
+    def test_create_session_returns_partial_ranking_and_mapped_question(self):
+        state = v2_api.create_session(v2_api.V2CreateSessionRequest(text="I have a fever."))
+
+        self.assertEqual(state["version"], "v2")
+        self.assertEqual(state["original_text"], "I have a fever.")
+        self.assertEqual(state["feature_states"]["fever"], 1)
+        self.assertEqual(state["known_feature_count"], 1)
+        self.assertEqual(len(state["feature_states"]), len(FEATURES))
+        self.assertEqual(len(state["differential"]), 3)
+        self.assertEqual(
+            state["model_scope"],
+            {"symptom_count": 47, "condition_count": 36},
+        )
+        self.assertTrue(
+            all(
+                item["definition"] and item["source_url"]
+                for item in state["differential"]
+            )
+        )
+        self.assertIn("placed", state["explanation"])
+        self.assertIn("not a diagnosis", state["explanation"])
+        self.assertIsNotNone(state["next_question"])
+        self.assertIn(state["next_question"]["feature"], FEATURES)
+        self.assertTrue(state["next_question"]["mapped_candidate_diseases"])
+
+    def test_unsure_stays_unknown_and_does_not_repeat_question(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+        session_id = created["session_id"]
+        asked_feature = created["next_question"]["feature"]
+
+        updated = v2_api.answer_session(
+            session_id, v2_api.V2SubmitAnswerRequest(answer="not sure")
+        )
+
+        self.assertIsNone(updated["feature_states"][asked_feature])
+        self.assertEqual(updated["clarification_history"][0]["interpreted_answer"], "unsure")
+        self.assertEqual(updated["questions_used"], 1)
+        self.assertNotEqual(updated["next_question"]["feature"], asked_feature)
+
+    def test_no_is_recorded_as_explicit_absence(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+        asked_feature = created["next_question"]["feature"]
+
+        updated = v2_api.answer_session(
+            created["session_id"], v2_api.V2SubmitAnswerRequest(answer="no")
+        )
+
+        self.assertEqual(updated["feature_states"][asked_feature], 0)
+        self.assertEqual(updated["clarification_history"][0]["feature_state"], 0)
+        self.assertIn("not a diagnosis", updated["explanation"])
+
+    def test_empty_description_gets_a_baseline_explanation(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+
+        self.assertIn("No clear symptom answers", created["explanation"])
+        self.assertIn("starting list", created["explanation"])
+
+    def test_provisional_prediction_is_available_with_unknown_features(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text="I have a cough."))
+
+        result = v2_api.predict_session(created["session_id"])
+
+        self.assertTrue(result["provisional"])
+        self.assertEqual(result["evidence_status"], "known_symptom_evidence")
+        self.assertEqual(len(result["differential"]), 36)
+        self.assertEqual(len(DISEASE_DEFINITIONS), 36)
+        self.assertTrue(all(item["display_name"] for item in result["differential"]))
+        self.assertTrue(
+            all(
+                item["source_url"].startswith("https://medlineplus.gov/")
+                for item in result["differential"]
+            )
+        )
+
+    def test_invalid_answer_does_not_change_pending_question(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+        session_id = created["session_id"]
+        question_feature = created["next_question"]["feature"]
+
+        with self.assertRaises(HTTPException) as raised:
+            v2_api.answer_session(
+                session_id, v2_api.V2SubmitAnswerRequest(answer="maybe yes")
+            )
+
+        self.assertEqual(raised.exception.status_code, 422)
+        current = v2_api.get_session(session_id)
+        self.assertEqual(current["next_question"]["feature"], question_feature)
+        self.assertEqual(current["questions_used"], 0)
+
+    def test_unknown_session_returns_not_found(self):
+        with self.assertRaises(HTTPException) as raised:
+            v2_api.get_session("missing")
+
+        self.assertEqual(raised.exception.status_code, 404)
+        self.assertEqual(raised.exception.detail["code"], "session_not_found")
+
+    def test_v2_routes_are_registered_without_removing_v1_routes(self):
+        schema = app_api.app.openapi()
+
+        self.assertIn("/v2/sessions", schema["paths"])
+        self.assertIn("/v2/sessions/{session_id}/answers", schema["paths"])
+        self.assertIn("/v2/sessions/{session_id}/predict", schema["paths"])
+        self.assertNotIn("/v2/sessions/{session_id}/llm-assistance", schema["paths"])
+        self.assertIn("/sessions", schema["paths"])
+        self.assertIn("/sessions/{session_id}/answers", schema["paths"])
+        self.assertIn("/sessions/{session_id}/predict", schema["paths"])
+
+    def test_session_store_survives_a_new_store_instance(self):
+        """A fresh store object can read a review saved by the first instance."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database = Path(temporary_directory) / "sessions.sqlite3"
+            first_store = SessionStore(database)
+            first_store.put("saved-session", {"original_text": "I have fever."})
+
+            restarted_store = SessionStore(database)
+
+            self.assertEqual(
+                restarted_store.get("saved-session"),
+                {"original_text": "I have fever."},
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

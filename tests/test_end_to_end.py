@@ -23,7 +23,7 @@ from pipeline import (
     start_pipeline,
     submit_clarification,
 )
-from terminology_matcher import ML_FEATURES, TERMINOLOGY
+from terminology_matcher import TERMINOLOGY
 
 
 MAPPED_CONCEPTS = [

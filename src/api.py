@@ -18,6 +18,7 @@ from pipeline import (
     start_pipeline,
     submit_clarification,
 )
+from v2.api import router as v2_router
 
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# V2 has its own prefixed routes and session store; V1 route behavior stays intact.
+app.include_router(v2_router)
 
 
 class CreateSessionRequest(BaseModel):
@@ -74,7 +78,11 @@ async def unexpected_error_handler(request: Request, error: Exception) -> JSONRe
     """Keep unanticipated server errors out of the client response."""
 
     # Log technical details on the server while returning a safe generic client message.
-    logger.exception("Unhandled API error for %s", request.url.path)
+    logger.error(
+        "Unhandled API error for %s",
+        request.url.path,
+        exc_info=(type(error), error, error.__traceback__),
+    )
     return JSONResponse(
         status_code=500,
         content={
