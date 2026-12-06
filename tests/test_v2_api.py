@@ -1,6 +1,8 @@
 """Route-level tests for V2 sessions where local ASGI sockets are unavailable."""
 
+from contextlib import closing
 from pathlib import Path
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -135,11 +137,62 @@ class V2ApiTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, 404)
         self.assertEqual(raised.exception.detail["code"], "session_not_found")
 
+    def test_session_store_delete_reports_whether_session_existed(self):
+        store = v2_api.sessions
+        store.put("delete-me", {"original_text": "test"})
+
+        self.assertTrue(store.delete("delete-me"))
+        self.assertFalse(store.delete("delete-me"))
+        self.assertIsNone(store.get("delete-me"))
+
+    def test_store_initialization_purges_expired_sessions(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database = Path(temporary_directory) / "expiry.sqlite3"
+            first_store = SessionStore(database)
+            first_store.put("expired-session", {"original_text": "old"})
+
+            with closing(sqlite3.connect(database)) as connection:
+                connection.execute(
+                    "UPDATE v2_sessions SET expires_at = ? WHERE session_id = ?",
+                    ("2000-01-01T00:00:00+00:00", "expired-session"),
+                )
+                connection.commit()
+
+            SessionStore(database)
+
+            with closing(sqlite3.connect(database)) as connection:
+                count = connection.execute(
+                    "SELECT COUNT(*) FROM v2_sessions WHERE session_id = ?",
+                    ("expired-session",),
+                ).fetchone()[0]
+
+            self.assertEqual(count, 0)
+
+    def test_delete_session_route_returns_204_and_removes_session(self):
+        created = v2_api.create_session(
+            v2_api.V2CreateSessionRequest(text="test symptoms")
+        )
+
+        response = v2_api.delete_session(created["session_id"])
+
+        self.assertEqual(response.status_code, 204)
+        with self.assertRaises(HTTPException) as raised:
+            v2_api.get_session(created["session_id"])
+        self.assertEqual(raised.exception.status_code, 404)
+
+    def test_delete_missing_session_returns_404(self):
+        with self.assertRaises(HTTPException) as raised:
+            v2_api.delete_session("missing-session")
+
+        self.assertEqual(raised.exception.status_code, 404)
+        self.assertEqual(raised.exception.detail["code"], "session_not_found")
+
     def test_v2_routes_are_registered_without_removing_v1_routes(self):
         schema = app_api.app.openapi()
 
         self.assertIn("/v2/sessions", schema["paths"])
         self.assertIn("/v2/sessions/{session_id}/answers", schema["paths"])
+        self.assertIn("delete", schema["paths"]["/v2/sessions/{session_id}"])
         self.assertIn("/v2/sessions/{session_id}/predict", schema["paths"])
         self.assertNotIn("/v2/sessions/{session_id}/llm-assistance", schema["paths"])
         self.assertIn("/sessions", schema["paths"])

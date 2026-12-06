@@ -75,9 +75,21 @@ export default function App() {
       setShowAllConditions(true);
     } catch (requestError) { setError(requestError.message); } finally { setBusy(false); }
   }
-  function startOver() {
+  async function startOver() {
+    const activeSessionId = session?.session_id;
     setDescription(""); setSession(null); setFullRanking(null); setShowAllConditions(false); setError("");
     scrollToTop();
+
+    if (!activeSessionId) return;
+
+    try {
+      await callApi(`/v2/sessions/${activeSessionId}`, { method: "DELETE" });
+    } catch (requestError) {
+      setError(
+        `This page was cleared, but the saved session could not be deleted. ` +
+        `It will expire automatically. ${requestError.message}`
+      );
+    }
   }
 
   const knownFeatures = session ? Object.entries(session.feature_states).filter(([, value]) => value !== null) : [];

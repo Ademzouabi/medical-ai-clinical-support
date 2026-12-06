@@ -138,6 +138,43 @@ describe("V2 symptom review interface", () => {
     expect(screen.getByRole("heading", { name: "What have you been experiencing?" })).toBeInTheDocument();
   });
 
+  it("deletes the saved session when starting a new review", async () => {
+    const fetchMock = vi.fn()
+      .mockImplementationOnce(() => jsonResponse(initialSession, 201))
+      .mockImplementationOnce(() => Promise.resolve({
+        ok: true,
+        status: 204,
+        json: () => Promise.reject(new SyntaxError("No content")),
+      }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /review my symptoms/i }));
+    await screen.findByText("Your summary");
+    fireEvent.click(screen.getByRole("button", { name: /start a new review/i }));
+
+    expect(await screen.findByRole("heading", { name: /what have you been experiencing/i })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/v2/sessions/review-123",
+      expect.objectContaining({ method: "DELETE" }),
+    );
+  });
+
+  it("warns when starting over cannot delete the saved session", async () => {
+    const fetchMock = vi.fn()
+      .mockImplementationOnce(() => jsonResponse(initialSession, 201))
+      .mockImplementationOnce(() => jsonResponse({ detail: { message: "API is unavailable." } }, 503));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /review my symptoms/i }));
+    await screen.findByText("Your summary");
+    fireEvent.click(screen.getByRole("button", { name: /start a new review/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/saved session could not be deleted/i);
+    expect(screen.getByRole("heading", { name: /what have you been experiencing/i })).toBeInTheDocument();
+  });
+
   it("shows a loading state while the session request is pending", async () => {
     let finishRequest;
     vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => { finishRequest = resolve; })));

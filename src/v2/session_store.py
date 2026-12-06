@@ -1,7 +1,8 @@
 """Small local SQLite store for short-lived V2 review sessions.
 
 Session contents include user-entered symptom text and must remain local. The
-database is ignored by Git and expired records are removed automatically.
+database is ignored by Git. Expired records are purged during store
+initialization and normal access; cleanup is opportunistic, not scheduled.
 """
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ class SessionStore:
                 )
                 """
             )
+            self._purge_expired(connection)
 
     def _purge_expired(self, connection: sqlite3.Connection) -> None:
         now = datetime.now(timezone.utc).isoformat()
@@ -73,6 +75,15 @@ class SessionStore:
                 """,
                 (session_id, payload, expires_at),
             )
+
+    def delete(self, session_id: str) -> bool:
+        """Delete one session and report whether it existed."""
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                "DELETE FROM v2_sessions WHERE session_id = ?",
+                (session_id,),
+            )
+        return cursor.rowcount > 0
 
     def clear(self) -> None:
         """Remove local sessions; intended for tests and local reset only."""

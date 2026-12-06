@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
 
 from .disease_definitions import DISEASE_DEFINITIONS, add_disease_definitions
@@ -130,6 +130,18 @@ def get_session(session_id: str) -> dict[str, Any]:
     """Return the current V2 ranking, question, and recorded answers."""
 
     return _state_response(session_id, _session_or_404(session_id))
+
+
+@router.delete("/sessions/{session_id}", status_code=204)
+def delete_session(session_id: str) -> Response:
+    """Delete a V2 review session from the local store."""
+
+    if not sessions.delete(session_id):
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "session_not_found", "message": "Unknown V2 session ID."},
+        )
+    return Response(status_code=204)
 
 
 @router.post("/sessions/{session_id}/answers")

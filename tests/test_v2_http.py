@@ -163,6 +163,32 @@ class V2HttpTests(unittest.TestCase):
             "invalid_answer",
         )
 
+    def test_delete_session_over_http(self):
+        created = self.client.post(
+            "/v2/sessions",
+            json={"text": "I have a fever."},
+        )
+        self.assertEqual(created.status_code, 201)
+        session_id = created.json()["session_id"]
+
+        deleted = self.client.delete(f"/v2/sessions/{session_id}")
+
+        self.assertEqual(deleted.status_code, 204)
+        self.assertEqual(deleted.content, b"")
+        self.assertEqual(
+            self.client.get(f"/v2/sessions/{session_id}").status_code,
+            404,
+        )
+
+    def test_deleting_unknown_session_returns_404_over_http(self):
+        response = self.client.delete("/v2/sessions/missing-http-session")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(
+            response.json()["detail"]["code"],
+            "session_not_found",
+        )
+
     def test_unknown_sessions_return_404_over_http(self):
         response = self.client.get("/v2/sessions/missing-http-session")
 
