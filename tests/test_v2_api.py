@@ -1,6 +1,8 @@
 """Route-level tests for V2 sessions where local ASGI sockets are unavailable."""
 
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from threading import Barrier
 from pathlib import Path
 import sqlite3
 import sys
@@ -213,6 +215,81 @@ class V2ApiTests(unittest.TestCase):
                 {"original_text": "I have fever."},
             )
 
+
+    def test_store_connection_uses_configured_busy_timeout(self):
+        store = v2_api.sessions
+        with closing(store._connect()) as connection:
+            busy_timeout = connection.execute("PRAGMA busy_timeout").fetchone()[0]
+
+        self.assertEqual(busy_timeout, 5000)
+
+    def test_get_does_not_purge_unrelated_expired_sessions(self):
+        store = v2_api.sessions
+        store.put("valid-session", {"original_text": "valid"})
+        store.put("expired-session", {"original_text": "expired"})
+
+        with closing(sqlite3.connect(store.database_path)) as connection:
+            connection.execute(
+                "UPDATE v2_sessions SET expires_at = ? WHERE session_id = ?",
+                ("2000-01-01T00:00:00+00:00", "expired-session"),
+            )
+            connection.commit()
+
+        self.assertEqual(
+            store.get("valid-session"),
+            {"original_text": "valid"},
+        )
+
+        with closing(sqlite3.connect(store.database_path)) as connection:
+            expired_count = connection.execute(
+                "SELECT COUNT(*) FROM v2_sessions WHERE session_id = ?",
+                ("expired-session",),
+            ).fetchone()[0]
+
+        self.assertEqual(expired_count, 1)
+
+    def test_session_update_rolls_back_when_updater_fails(self):
+        store = v2_api.sessions
+        original = {"items": ["original"]}
+        store.put("rollback-session", original)
+
+        def failing_update(session):
+            session["items"].append("partial change")
+            raise RuntimeError("simulated update failure")
+
+        with self.assertRaisesRegex(RuntimeError, "simulated update failure"):
+            store.update("rollback-session", failing_update)
+
+        self.assertEqual(store.get("rollback-session"), original)
+
+    def test_concurrent_answers_are_applied_without_lost_updates(self):
+        created = v2_api.create_session(
+            v2_api.V2CreateSessionRequest(text="")
+        )
+        session_id = created["session_id"]
+        barrier = Barrier(2)
+
+        def submit(answer):
+            barrier.wait(timeout=5)
+            return v2_api.answer_session(
+                session_id,
+                v2_api.V2SubmitAnswerRequest(answer=answer),
+            )
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            first = executor.submit(submit, "yes")
+            second = executor.submit(submit, "no")
+            first.result(timeout=15)
+            second.result(timeout=15)
+
+        final_state = v2_api.get_session(session_id)
+        history = final_state["clarification_history"]
+        answered_features = [entry["feature"] for entry in history]
+
+        self.assertEqual(final_state["questions_used"], 2)
+        self.assertEqual(len(history), 2)
+        self.assertEqual(len(set(answered_features)), 2)
+        self.assertEqual({entry["interpreted_answer"] for entry in history}, {"yes", "no"})
 
 if __name__ == "__main__":
     unittest.main()

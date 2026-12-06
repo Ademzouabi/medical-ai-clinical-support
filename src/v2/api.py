@@ -148,47 +148,53 @@ def delete_session(session_id: str) -> Response:
 def answer_session(
     session_id: str, payload: V2SubmitAnswerRequest
 ) -> dict[str, Any]:
-    """Record yes/no/unsure for the currently selected V2 question."""
+    """Record yes/no/unsure atomically for the currently selected question."""
 
-    session = _session_or_404(session_id)
-    selection = _current_selection(session)
-    question = selection["question"]
-    if question is None:
-        raise HTTPException(
-            status_code=409,
-            detail={
-                "code": "question_unavailable",
-                "message": "There is no unanswered V2 follow-up question in this session.",
-            },
+    def apply_answer(session: dict[str, Any]) -> None:
+        selection = _current_selection(session)
+        question = selection["question"]
+        if question is None:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "question_unavailable",
+                    "message": "There is no unanswered V2 follow-up question in this session.",
+                },
+            )
+
+        answer_key = " ".join(payload.answer.casefold().strip().split())
+        parsed_answer = _ANSWER_STATES.get(answer_key)
+        if parsed_answer is None:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "code": "invalid_answer",
+                    "message": "Answer must clearly mean yes, no, or unsure.",
+                },
+            )
+
+        answer, state = parsed_answer
+        feature = question["feature"]
+        session["feature_states"][feature] = state
+        session["asked_features"].append(feature)
+        session["clarification_history"].append(
+            {
+                "feature": feature,
+                "question": question["text"],
+                "answer": payload.answer.strip(),
+                "interpreted_answer": answer,
+                "feature_state": state,
+            }
         )
 
-    answer_key = " ".join(payload.answer.casefold().strip().split())
-    parsed_answer = _ANSWER_STATES.get(answer_key)
-    if parsed_answer is None:
+    session = sessions.update(session_id, apply_answer)
+    if session is None:
         raise HTTPException(
-            status_code=422,
-            detail={
-                "code": "invalid_answer",
-                "message": "Answer must clearly mean yes, no, or unsure.",
-            },
+            status_code=404,
+            detail={"code": "session_not_found", "message": "Unknown V2 session ID."},
         )
 
-    answer, state = parsed_answer
-    feature = question["feature"]
-    session["feature_states"][feature] = state
-    session["asked_features"].append(feature)
-    session["clarification_history"].append(
-        {
-            "feature": feature,
-            "question": question["text"],
-            "answer": payload.answer.strip(),
-            "interpreted_answer": answer,
-            "feature_state": state,
-        }
-    )
-    sessions.put(session_id, session)
     return _state_response(session_id, session)
-
 
 @router.post("/sessions/{session_id}/predict")
 def predict_session(session_id: str) -> dict[str, Any]:

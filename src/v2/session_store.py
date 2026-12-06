@@ -2,7 +2,7 @@
 
 Session contents include user-entered symptom text and must remain local. The
 database is ignored by Git. Expired records are purged during store
-initialization and normal access; cleanup is opportunistic, not scheduled.
+initialization and writes; cleanup is opportunistic, not scheduled.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from collections.abc import Callable
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,6 +20,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATABASE = ROOT / "data" / "runtime" / "v2_sessions.sqlite3"
 SESSION_TTL_HOURS = 24
+SQLITE_TIMEOUT_SECONDS = 5.0
+SQLITE_BUSY_TIMEOUT_MS = 5000
 
 
 class SessionStore:
@@ -33,7 +36,12 @@ class SessionStore:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.database_path)
+        connection = sqlite3.connect(
+            self.database_path,
+            timeout=SQLITE_TIMEOUT_SECONDS,
+        )
+        connection.execute(f"PRAGMA busy_timeout = {SQLITE_BUSY_TIMEOUT_MS}")
+        return connection
 
     def _initialize(self) -> None:
         with closing(self._connect()) as connection, connection:
@@ -53,15 +61,21 @@ class SessionStore:
         connection.execute("DELETE FROM v2_sessions WHERE expires_at <= ?", (now,))
 
     def get(self, session_id: str) -> dict[str, Any] | None:
-        with closing(self._connect()) as connection, connection:
-            self._purge_expired(connection)
+        now = datetime.now(timezone.utc).isoformat()
+        with closing(self._connect()) as connection:
             row = connection.execute(
-                "SELECT payload_json FROM v2_sessions WHERE session_id = ?", (session_id,)
+                """
+                SELECT payload_json FROM v2_sessions
+                WHERE session_id = ? AND expires_at > ?
+                """,
+                (session_id, now),
             ).fetchone()
         return json.loads(row[0]) if row else None
 
     def put(self, session_id: str, session: dict[str, Any]) -> None:
-        expires_at = (datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS)).isoformat()
+        expires_at = (
+            datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS)
+        ).isoformat()
         payload = json.dumps(session, separators=(",", ":"))
         with closing(self._connect()) as connection, connection:
             self._purge_expired(connection)
@@ -75,6 +89,48 @@ class SessionStore:
                 """,
                 (session_id, payload, expires_at),
             )
+
+    def update(
+        self,
+        session_id: str,
+        updater: Callable[[dict[str, Any]], None],
+    ) -> dict[str, Any] | None:
+        """Atomically read and update one unexpired session.
+
+        The updater mutates the loaded session in place. Exceptions roll back
+        the transaction and are propagated to the caller.
+        """
+        with closing(self._connect()) as connection, connection:
+            connection.execute("BEGIN IMMEDIATE")
+            self._purge_expired(connection)
+            now = datetime.now(timezone.utc).isoformat()
+            row = connection.execute(
+                """
+                SELECT payload_json FROM v2_sessions
+                WHERE session_id = ? AND expires_at > ?
+                """,
+                (session_id, now),
+            ).fetchone()
+
+            if row is None:
+                return None
+
+            session = json.loads(row[0])
+            updater(session)
+
+            expires_at = (
+                datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS)
+            ).isoformat()
+            payload = json.dumps(session, separators=(",", ":"))
+            connection.execute(
+                """
+                UPDATE v2_sessions
+                SET payload_json = ?, expires_at = ?
+                WHERE session_id = ?
+                """,
+                (payload, expires_at, session_id),
+            )
+            return session
 
     def delete(self, session_id: str) -> bool:
         """Delete one session and report whether it existed."""
