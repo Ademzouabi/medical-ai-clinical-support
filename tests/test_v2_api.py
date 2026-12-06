@@ -20,10 +20,23 @@ from v2.session_store import SessionStore
 
 class V2ApiTests(unittest.TestCase):
     def setUp(self):
-        v2_api.sessions.clear()
+        self.original_sessions = v2_api.sessions
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary_directory.cleanup)
+        self.addCleanup(
+            setattr,
+            v2_api,
+            "sessions",
+            self.original_sessions,
+        )
+
+        database = Path(self.temporary_directory.name) / "test_sessions.sqlite3"
+        v2_api.sessions = SessionStore(database)
 
     def test_create_session_returns_partial_ranking_and_mapped_question(self):
-        state = v2_api.create_session(v2_api.V2CreateSessionRequest(text="I have a fever."))
+        state = v2_api.create_session(
+            v2_api.V2CreateSessionRequest(text="I have a fever.")
+        )
 
         self.assertEqual(state["version"], "v2")
         self.assertEqual(state["original_text"], "I have a fever.")
@@ -57,7 +70,9 @@ class V2ApiTests(unittest.TestCase):
         )
 
         self.assertIsNone(updated["feature_states"][asked_feature])
-        self.assertEqual(updated["clarification_history"][0]["interpreted_answer"], "unsure")
+        self.assertEqual(
+            updated["clarification_history"][0]["interpreted_answer"], "unsure"
+        )
         self.assertEqual(updated["questions_used"], 1)
         self.assertNotEqual(updated["next_question"]["feature"], asked_feature)
 
@@ -80,7 +95,9 @@ class V2ApiTests(unittest.TestCase):
         self.assertIn("starting list", created["explanation"])
 
     def test_provisional_prediction_is_available_with_unknown_features(self):
-        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text="I have a cough."))
+        created = v2_api.create_session(
+            v2_api.V2CreateSessionRequest(text="I have a cough.")
+        )
 
         result = v2_api.predict_session(created["session_id"])
 

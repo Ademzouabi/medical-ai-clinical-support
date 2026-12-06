@@ -1,38 +1,48 @@
-# V2 React frontend
+# V2 React Frontend
 
-This small React page talks to the V2 FastAPI session routes. It is an educational prototype, not a medical product.
+This React frontend provides the browser interface for the V2 clinical decision-support prototype. It is an educational project, not a medical product.
 
-## Run it locally
+## Prerequisites
 
-Open two PowerShell windows from the project root.
+- Node.js and npm.
+- The FastAPI backend running locally. Follow the backend setup instructions in the [root README](../README.md).
 
-In the first window, start the API:
+## Install and run
 
-```powershell
-$env:PYTHONPATH = "$PWD\src"
-.\.venv-1\Scripts\python.exe -m uvicorn api:app --app-dir src --reload --host 127.0.0.1 --port 8000
-```
-
-In the second window, install the frontend packages once and start Vite:
+From the repository root:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open the address printed by Vite, usually `http://127.0.0.1:5173`.
+Open `http://127.0.0.1:5173`.
 
-The Vite development server forwards `/v2` requests to FastAPI at `127.0.0.1:8000`; see `vite.config.js`.
+The Vite development server forwards requests under `/v2` to `http://127.0.0.1:8000`. Start the backend separately before using the application.
 
-## How the files fit together
+## Tests and production build
 
-- `index.html` provides the browser page and the React mounting point.
-- `src/main.jsx` starts React and loads the styles.
-- `src/App.jsx` owns the page state and calls the V2 session, answer, and prediction routes.
-- `src/styles.css` controls layout, colors, mobile sizing, and keyboard-focus styles.
-- `vite.config.js` runs the local development server and forwards API calls.
+Run these commands from `frontend/`:
 
-The answer buttons send exactly `yes`, `no`, or `unsure`. The backend stores `unsure` as `null`, preserves an explicit `no` as `0`, and returns the next selected question.
+```powershell
+npm test
+npm run build
+```
 
-Each review includes a local explanation generated from fixed templates and the project symptom glossary. It runs inside FastAPI, requires no API key or network request, and does not change the ML feature states or ranking.
+To preview the production build locally:
+
+```powershell
+npm run preview
+```
+
+## Project files
+
+- `src/App.jsx`: application interface and frontend state.
+- `src/main.jsx`: React entry point.
+- `src/styles.css`: application styles.
+- `vite.config.js`: Vite configuration, test environment, and development API proxy.
+
+## VS Code
+
+For terminal-by-terminal launch instructions, see [Launch the frontend in VS Code](LAUNCH_IN_VSCODE.md).

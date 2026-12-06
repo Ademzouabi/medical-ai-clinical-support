@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.linear_model import LogisticRegression
 
 
@@ -137,6 +139,11 @@ def main() -> None:
         },
         "metadata": {
             "model_type": "multinomial_logistic_regression_for_partial_inputs",
+            "python_version": platform.python_version(),
+            "numpy_version": np.__version__,
+            "pandas_version": pd.__version__,
+            "scikit_learn_version": sklearn.__version__,
+            "joblib_version": joblib.__version__,
             "schema_version": feature_config["schema_version"],
             "training_partition": "data/processed/v2/train.csv",
             "training_rows": len(train),

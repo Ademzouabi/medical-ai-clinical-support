@@ -1,6 +1,6 @@
-joblib
-pandas
-scikit-learn
-fastapi
-uvicorn
-httpx
+joblib==1.6.0
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+fastapi==0.142.2
+uvicorn==0.54.0
