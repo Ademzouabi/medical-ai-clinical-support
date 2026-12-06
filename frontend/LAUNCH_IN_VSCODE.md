@@ -9,7 +9,8 @@ Open two VS Code terminals.
 ```powershell
 cd "C:\project medical model"
 $env:PYTHONPATH = "$PWD\src"
-.\.venv-1\Scripts\python.exe -m uvicorn api:app --app-dir src --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn api:app --app-dir src --reload --host 127.0.0.1 --port 8000
 ```
 
 Backend address:
@@ -41,5 +42,5 @@ http://127.0.0.1:5173
 
 ```powershell
 cd "C:\project medical model\frontend"
-npm install
+npm ci
 ```

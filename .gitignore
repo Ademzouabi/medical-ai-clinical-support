@@ -16,3 +16,4 @@ Final_Augmented_dataset_Diseases_and_Symptoms.csv
 mesh2026.nt.gz
 data/runtime/
 !/models/v2/partial_input_logistic.pkl
+.venv-1/
