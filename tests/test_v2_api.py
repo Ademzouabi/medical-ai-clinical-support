@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from threading import Barrier
 from pathlib import Path
+import math
 import sqlite3
 import sys
 import tempfile
@@ -302,6 +303,82 @@ class V2ApiTests(unittest.TestCase):
         self.assertEqual(len(history), 2)
         self.assertEqual(len(set(answered_features)), 2)
         self.assertEqual({entry["interpreted_answer"] for entry in history}, {"yes", "no"})
+
+    def test_fourth_follow_up_answer_is_rejected_without_mutation(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+        session_id = created["session_id"]
+
+        for answer in ("yes", "no", "unsure"):
+            v2_api.answer_session(
+                session_id,
+                v2_api.V2SubmitAnswerRequest(answer=answer),
+            )
+
+        before = v2_api.get_session(session_id)
+
+        self.assertEqual(before["questions_used"], 3)
+        self.assertEqual(len(before["clarification_history"]), 3)
+        self.assertIsNone(before["next_question"])
+
+        with self.assertRaises(HTTPException) as raised:
+            v2_api.answer_session(
+                session_id,
+                v2_api.V2SubmitAnswerRequest(answer="yes"),
+            )
+
+        self.assertEqual(raised.exception.status_code, 409)
+        self.assertEqual(
+            raised.exception.detail["code"],
+            "question_unavailable",
+        )
+
+        after = v2_api.get_session(session_id)
+        self.assertEqual(after["feature_states"], before["feature_states"])
+        self.assertEqual(
+            after["clarification_history"],
+            before["clarification_history"],
+        )
+        self.assertEqual(after["questions_used"], 3)
+
+    def test_all_unknown_prediction_reports_no_symptom_evidence(self):
+        created = v2_api.create_session(v2_api.V2CreateSessionRequest(text=""))
+
+        result = v2_api.predict_session(created["session_id"])
+
+        self.assertTrue(result["provisional"])
+        self.assertEqual(
+            result["evidence_status"],
+            "no_known_symptom_evidence",
+        )
+        self.assertEqual(len(result["differential"]), 36)
+
+        scores = [item["score"] for item in result["differential"]]
+        self.assertTrue(all(math.isfinite(score) for score in scores))
+        self.assertTrue(all(score >= 0 for score in scores))
+        self.assertAlmostEqual(sum(scores), 1.0, places=5)
+
+    def test_negative_only_input_produces_valid_partial_prediction(self):
+        created = v2_api.create_session(
+            v2_api.V2CreateSessionRequest(text="I no longer have a cough.")
+        )
+
+        feature_states = created["feature_states"]
+        self.assertEqual(feature_states["cough"], 0)
+        self.assertIn(None, feature_states.values())
+
+        result = v2_api.predict_session(created["session_id"])
+
+        self.assertTrue(result["provisional"])
+        self.assertEqual(
+            result["evidence_status"],
+            "known_symptom_evidence",
+        )
+        self.assertEqual(len(result["differential"]), 36)
+
+        scores = [item["score"] for item in result["differential"]]
+        self.assertTrue(all(math.isfinite(score) for score in scores))
+        self.assertTrue(all(score >= 0 for score in scores))
+        self.assertAlmostEqual(sum(scores), 1.0, places=5)
 
 if __name__ == "__main__":
     unittest.main()

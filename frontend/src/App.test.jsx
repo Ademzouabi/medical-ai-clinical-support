@@ -128,6 +128,27 @@ describe("V2 symptom review interface", () => {
     );
   });
 
+  it("handles a network failure without leaving the landing screen", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("Failed to fetch")),
+    );
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /review my symptoms/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Failed to fetch");
+    expect(
+      screen.getByRole("heading", { name: "What have you been experiencing?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /review my symptoms/i }),
+    ).toBeEnabled();
+    expect(
+      screen.getByLabelText("Describe what you have been experiencing"),
+    ).toBeInTheDocument();
+  });
+
   it("shows an API error without leaving the landing screen", async () => {
     vi.stubGlobal("fetch", vi.fn(() => jsonResponse({ detail: { message: "API is unavailable." } }, 503)));
     render(<App />);
