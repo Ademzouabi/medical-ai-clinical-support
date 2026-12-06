@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from fastapi import HTTPException
+from pydantic import ValidationError
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -36,6 +37,17 @@ class V2ApiTests(unittest.TestCase):
 
         database = Path(self.temporary_directory.name) / "test_sessions.sqlite3"
         v2_api.sessions = SessionStore(database)
+
+    def test_v2_request_models_reject_extra_fields(self):
+        with self.assertRaises(ValidationError):
+            v2_api.V2CreateSessionRequest.model_validate(
+                {"text": "fever", "unexpected": True}
+            )
+
+        with self.assertRaises(ValidationError):
+            v2_api.V2SubmitAnswerRequest.model_validate(
+                {"answer": "yes", "unexpected": True}
+            )
 
     def test_create_session_returns_partial_ranking_and_mapped_question(self):
         state = v2_api.create_session(

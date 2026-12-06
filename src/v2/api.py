@@ -10,7 +10,7 @@ from typing import Any
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .disease_definitions import DISEASE_DEFINITIONS, add_disease_definitions
 from .explanation_engine import explain_ranking
@@ -32,8 +32,7 @@ class V2CreateSessionRequest(BaseModel):
 
     text: str = Field(max_length=10_000)
 
-    class Config:
-        extra = "forbid"
+    model_config = ConfigDict(extra="forbid")
 
 
 class V2SubmitAnswerRequest(BaseModel):
@@ -41,8 +40,7 @@ class V2SubmitAnswerRequest(BaseModel):
 
     answer: str = Field(min_length=1, max_length=80)
 
-    class Config:
-        extra = "forbid"
+    model_config = ConfigDict(extra="forbid")
 
 
 # Sessions are isolated from the V1 API and stored only on this local machine.

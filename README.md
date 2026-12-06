@@ -50,7 +50,7 @@ V2 also uses configuration files under `config/v2/` to define and validate the f
 
 The V2 backend routes are mounted under `/v2`. The root FastAPI application retains legacy V1 routes.
 
-V2 sessions are stored locally in SQLite with a 24-hour expiry. Expired sessions are purged during store access. This is a local prototype, not a production-grade account or data-management system.
+V2 sessions are stored locally in SQLite with a 24-hour expiry. Expired sessions are purged during store initialization and write operations; ordinary reads do not trigger database-wide cleanup. This is a local prototype, not a production-grade account or data-management system.
 
 ## Setup
 
@@ -132,7 +132,7 @@ Detailed dataset artifacts and split information are stored under `data/processe
 - Natural-language symptom matching may fail to recognize expressions, synonyms, negation, or context.
 - The configured condition scope is limited and does not cover every possible cause of symptoms.
 - Follow-up questions are limited to three per session.
-- Session data is stored locally in SQLite. Symptom descriptions are stored as entered; do not enter identifying or sensitive personal information.
+- Session data is stored locally in SQLite as plaintext, without database encryption. Symptom descriptions are stored as entered; do not enter identifying or sensitive personal information. The API has no user authentication or session ownership and must only be exposed on the local loopback interface (127.0.0.1), never on a public or shared network.
 - The local prototype does not implement user authentication, session ownership, or production-grade access controls.
 - The model artifact must be trusted before loading because it is serialized using joblib.
 
