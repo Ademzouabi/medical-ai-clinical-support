@@ -56,8 +56,9 @@ V2 sessions are stored locally in SQLite with a 24-hour expiry. Expired sessions
 
 Requirements:
 
-- A Python version compatible with the pinned packages in `requirements.txt`.
-- Node.js and npm compatible with the frontend toolchain.
+- Python 3.12 or newer (Python 3.13.1 tested).
+- Node.js 24.x (Node 24.16.0 tested).
+- npm 11.x (npm 11.13.0 tested).
 - The model artifact at `models/v2/partial_input_logistic.pkl`.
 
 ### Backend
