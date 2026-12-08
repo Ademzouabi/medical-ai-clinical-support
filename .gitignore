@@ -17,3 +17,6 @@ mesh2026.nt.gz
 data/runtime/
 !/models/v2/partial_input_logistic.pkl
 .venv-1/
+
+# Local generated file inventory
+medical_ai_files.txt

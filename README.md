@@ -6,6 +6,17 @@ A local educational clinical decision-support application that converts user-des
 
 ## Current application: V2
 
+### Application screenshots
+
+**Main symptom input interface**
+
+![Clinical AI symptom input interface](docs/images/Capture%20d%27%C3%A9cran%202026-12-06%20173037.png)
+
+**Ranked results and follow-up questions**
+
+![Clinical AI ranked results and follow-up questions](docs/images/Capture%20d%27%C3%A9cran%202026-12-06%20173059.png)
+
+
 V2 is the current application path. It combines a React frontend, a FastAPI backend, a local SQLite session store, terminology matching, and a trained Logistic Regression model.
 
 ### User workflow
